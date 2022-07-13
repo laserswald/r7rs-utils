@@ -11,3 +11,5 @@
 (define (rec-fields rec)
   (hash-table-keys rec))
 
+(define (rec-for-each proc rec)
+  (hash-table-for-each proc rec))
