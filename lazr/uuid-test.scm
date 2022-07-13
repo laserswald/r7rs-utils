@@ -1,5 +1,5 @@
 (import (scheme base)
-        (seafoam uuid)
+        (lazr uuid)
         (srfi 78))
 
 (check-reset!)

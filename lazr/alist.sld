@@ -1,5 +1,5 @@
 
-(define-library (seafoam alist)
+(define-library (lazr alist)
   (export alist
           acons
 

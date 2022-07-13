@@ -1,4 +1,4 @@
-(define-library (seafoam graph)
+(define-library (lazr graph)
   (import 
    (scheme base)
    (scheme list)

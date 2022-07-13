@@ -1,4 +1,4 @@
-(define-library (seafoam priority-queue)
+(define-library (lazr priority-queue)
   (export priority-queue?
           make-priority-queue
           priority-queue-adjoin

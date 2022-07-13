@@ -1,10 +1,10 @@
 ;;;
-;;; seafoam/metadata.sld
+;;; lazr/metadata.sld
 ;;;
 ;;; Create and store metadata about values safely.
 ;;;
 
-(define-library (seafoam metadata)
+(define-library (lazr metadata)
   (export 
    make-metadata)
 

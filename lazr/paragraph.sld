@@ -1,5 +1,5 @@
 
-(define-library (seafoam paragraph)
+(define-library (lazr paragraph)
   (export read-word
           lines->paragraphs
           paragraph->words
@@ -9,7 +9,7 @@
    (scheme base)
    (scheme case-lambda)
    (scheme list)
-   (seafoam port))
+   (lazr port))
 
   ;; Ensure we have string splitting SOMEHOW
   (cond-expand

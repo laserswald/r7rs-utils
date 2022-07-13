@@ -1,5 +1,5 @@
 
-(define-library (seafoam port)
+(define-library (lazr port)
   (export 
    port-fold 
    port-map 

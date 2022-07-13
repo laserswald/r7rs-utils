@@ -19,12 +19,12 @@
 ;;;; the generic procedures in Hanson and Sussman's Software Design for Flexibility.
 ;;;;
 
-(define-library (seafoam generic)
+(define-library (lazr generic)
 
   (export define-generic/simple
           define-method)
 
-  (import (seafoam metadata)
+  (import (lazr metadata)
           (scheme comparator)
           (scheme list))
 

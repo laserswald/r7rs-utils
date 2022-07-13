@@ -1,5 +1,5 @@
 
-(define-library (seafoam uuid)
+(define-library (lazr uuid)
 
   (export make-uuid
           uuid-value
