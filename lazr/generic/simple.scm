@@ -1,6 +1,3 @@
-
-(import (srfi 1))
-
 (define (predicates-match? applicability args)
   (cond ((and (null? applicability) (null? args))
          #t)
@@ -10,9 +7,9 @@
                    (predicates-match? (cdr applicability)
                                       (cdr args))))))
                                       
+;;;
 ;;; Define a new simple dispatch store.
 ;;;
-;;; This dispatch store
 (define (make-simple-dispatch-store)
   (let ((rules '())
         (default-handler #f))
@@ -48,4 +45,7 @@
         ((get-rules) (lambda () rules))
         (else (error "Unknown message: " message))))))
 
+;; name arity default-handler
+(define make-generic/simple
+  (generic-procedure-constructor make-simple-dispatch-store))
 

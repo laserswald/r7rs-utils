@@ -8,6 +8,9 @@
 (define (dispatch-store-get-handler store args)
   ((store 'get-handler) args))
 
+(define (dispatch-store-get-applicable-handlers store args)
+  ((store 'get-handler) args))
+
 (define (dispatch-store-add-handler! store applicability handler)
   ((store 'add-handler!) applicability handler))
 
@@ -17,4 +20,10 @@
 (define (dispatch-store-set-default-handler! store handler)
   ((store 'set-default-handler!) handler))
 
-;;; Include some dispatcher implementations.
+(define (dispatch-store? obj)
+  (and (procedure? obj)
+       (obj 'get-handler)
+       (obj 'add-handler!)
+       (obj 'get-default-handler)
+       (obj 'set-default-handler!)))
+

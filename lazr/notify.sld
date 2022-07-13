@@ -5,6 +5,7 @@
   (export send-critical
           send-notification) 
   (begin
+
     (define (send-notification title text urgency)
       (system "notify-send" "-u" urgency title text))
 
