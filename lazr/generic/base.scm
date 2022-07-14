@@ -33,8 +33,7 @@
                  (error-generic-procedure-handler name)))))
       (define (the-generic-procedure . args)
         (generic-procedure-dispatch metadata args))
-      (set-generic-procedure-metadata! the-generic-procedure
-                                       metadata)
+      (set-generic-procedure-metadata! the-generic-procedure metadata)
       (register-generic-procedure name the-generic-procedure)
       the-generic-procedure)))
 
@@ -54,13 +53,15 @@
     generic-procedure))
 
 (define-syntax define-generic
-  (syntax-rules (dispatcher)
-    ((_ (name . args) default)
-     (define name (make-generic/simple 'name (length args) default)))
+  (syntax-rules (:dispatcher)
     ((_ (name . args))
-     (define-generic/simple (name args) #f))))
+     (define-generic (name args) #f))
+    ((_ (name . args) default)
+     (define-generic (name args) default :dispatcher (make-default-dispatcher)))
+    ((_ (name . args) default :dispatcher dispatcher)
+     (define name (make-generic 'name (length args) default dispatcher)))))
 
-(define-syntax define-method/simple
+(define-syntax define-method
   (syntax-rules ()
     ((define-method (name (predicate arg) ...) body)
      (begin

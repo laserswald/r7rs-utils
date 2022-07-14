@@ -40,5 +40,5 @@
        (define (metadata-delete! key)
          (hash-table-ref/default store key #f))
 
-       (values store set-metadata! metadata-ref)))))
+       (values store set-metadata! metadata-ref metadata-delete!)))))
 

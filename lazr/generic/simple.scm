@@ -14,6 +14,9 @@
   (let ((rules '())
         (default-handler #f))
 
+    (define (get-rules) 
+      rules)
+
     (define (get-handler args)
       (let ((rule
              (find (lambda (rule)
@@ -31,19 +34,17 @@
                                   rules)))))
                 applicability))
 
-    (define (get-default-handler) default-handler)
+    (define (get-default-handler) 
+      default-handler)
 
     (define (set-default-handler! handler)
       (set! default-handler handler))
-
-    (lambda (message)
-      (case message
-        ((get-handler) get-handler)
-        ((add-handler!) add-handler!)
-        ((get-default-handler) get-default-handler)
-        ((set-default-handler!) set-default-handler!)
-        ((get-rules) (lambda () rules))
-        (else (error "Unknown message: " message))))))
+    
+    (make-dispatcher all-handlers
+                     applicable-handlers
+                     add-handler!
+                     get-default-handler
+                     set-default-handler!)))
 
 ;; name arity default-handler
 (define make-generic/simple
