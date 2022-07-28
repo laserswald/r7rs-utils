@@ -7,18 +7,19 @@
           (scheme read)
           (scheme write)
           (scheme file)
-          (chibi filesystem)
-          (chibi pathname))
+          (scheme text)
+          ;; POSIX
+          (srfi 170))
 
   (export get-batteries
-          read-capacity
+          battery-capacity
+          battery-charge-state
           is-charging?
           system-total-charge
           approximate-percentage
           system-is-charging?)
 
   (begin
-
    (define *linux-battery-dir* "/sys/class/power_supply")
 
    (define-record-type battery
@@ -37,6 +38,8 @@
           (string=? (string-copy str 0 (string-length beg)) beg)))
    
    (define (is-battery-path? path)
+     (define (path-strip-directory path)
+       (last (textual-split path "/")))
      (string-starts-with? (path-strip-directory path) "BAT"))
    
    (define (get-batteries)
@@ -47,14 +50,14 @@
    (define (read-number port)
      (string->number (read-line port)))
 
-   (define (read-capacity battery)
+   (define (battery-capacity battery)
      (read-number (battery-capacity-file battery)))
 
-   (define (read-charge-state battery)
+   (define (battery-charge-state battery)
      (read-line (battery-status-file battery)))
 
    (define (is-charging? battery)
-     (let ((charge-state (read-charge-state battery)))
+     (let ((charge-state (battery-charge-state battery)))
        (if (string? charge-state)
          (string-starts-with? charge-state "Charging")
          #f)))
@@ -62,7 +65,7 @@
    (define (approximate-percentage batteries)
      (if (= 0 (length batteries))
        0
-       (/ (apply + (map read-capacity batteries))
+       (/ (apply + (map battery-capacity batteries))
           (length batteries))))
    
    (define (system-total-charge)
@@ -70,5 +73,4 @@
    
    (define (system-is-charging?)
      (any is-charging? (get-batteries)))))
-   
 

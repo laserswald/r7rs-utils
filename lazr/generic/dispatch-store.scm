@@ -6,33 +6,31 @@
 ;;;;
 
 (define-record-type <dispatcher>
-  (make-dispatcher all-handlers-proc
-                   applicable-handlers-proc
-                   add-handler-proc
-                   default-handler-proc
-                   set-default-handler-proc)
+  (make-dispatcher add-method
+                   applicable-methods
+                   sort-methods
+                   combine-methods)
   dispatcher?
-  (all-handlers-proc         dispatcher-all-handlers-proc)
-  (applicable-handlers-proc  dispatcher-applicable-handlers-proc)
-  (add-handler-proc          dispatcher-add-handler-proc)
-  (default-handler-proc      dispatcher-default-handler-proc)
-  (set-default-handler-proc  dispatcher-set-default-handler-proc))
+  (add-method         dispatcher-add-method-impl)
+  (applicable-methods dispatcher-applicable-methods-impl)
+  (sort-methods       dispatcher-sort-methods-impl)
+  (combine-methods    dispatcher-combine-methods-impl))
 
-(define (dispatch-store-get-handler store args)
-  ((store 'get-handler) args))
+(define (dispatcher-add-method! dispatcher method)
+  ((dispatcher-add-method-impl dispatcher) method))
 
-(define (dispatch-store-get-applicable-handlers store args)
-  ((store 'get-handler) args))
+(define (dispatcher-applicable-methods dispatcher arguments)
+  ((dispatcher-applicable-methods-impl dispatcher) arguments))
 
-(define (dispatch-store-get-applicable-handlers store args)
-  ((store 'get-handler) args))
+(define (dispatcher-sort-methods dispatcher methods)
+  ((dispatcher-sort-methods-impl dispatcher) methods))
 
-(define (dispatch-store-add-handler! store applicability handler)
-  ((store 'add-handler!) applicability handler))
+(define (dispatcher-combine-methods dispatcher methods)
+  ((dispatcher-combine-methods dispatcher) method))
 
-(define (dispatch-store-default-handler store)
-  ((store 'get-default-handler)))
-
-(define (dispatch-store-set-default-handler! store handler)
-  ((store 'set-default-handler!) handler))
+(define (dispatcher-apply dispatcher . arguments)
+  (let* ((applicable-methods (dispatcher-applicable-methods dispatcher arguments))
+         (sorted-methods     (dispatcher-sort-methods dispatcher applicable-methods))
+         (final-method       (dispatcher-combine-methods dispatcher sorted-methods)))
+    (apply final-method arguments)))
 

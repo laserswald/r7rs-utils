@@ -38,5 +38,6 @@
   (include "generic/base.scm")
 
   ;; Last defined matching method is called.
-  (include "generic/simple.scm"))
+  (include "generic/simple.scm")
+  (include "generic/syntax.scm"))
 
