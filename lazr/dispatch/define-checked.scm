@@ -140,17 +140,28 @@
     ((_ . any)
      (syntax-error "emit-checked-record-type: invalid call" any))))
 
+
+
+
 (define-syntax define/checks
   (syntax-rules (=>)
     ;; Simple case: no arguments, no checks.
     ((_ (name) . body)
      (define (name) body))
-    ((_ (name (check? arg) . args) . body)
-     ())))
 
-(define-syntax define/checks:emit-proc
+    ((_ (name . formals) . body)
+     (define/checks:collect-checks name formals () () body))))
+
+(define-syntax define/checks:collect-checks
   (syntax-rules ()
-   ((_ proc-name (arg ...) check ...)
+   ((_ proc-name ((check? arg) . formals) checks raw-args body)
+    (define/checks:collect-checks proc-name formals ((define-checks:make-check))))
+   ((_ proc-name (arg . formals) checks raw-args body))))
+
+;; Take the collected checks and emit the procedure with them
+(define-syntax define/checks:emit-procedure
+  (syntax-rules ()
+   ((_ proc-name (arg ...) (check ...) . body)
     (define (proc-name arg ...)
       check ...
       (begin body ...)))))

@@ -1,5 +1,6 @@
 
-(define (make-filtering-dispatch-store choose-handler)
+(define (make-filtering-dispatcher base-dispatcher)
+                                       
   (let ((delegate (make-simple-dispatch-store)))
     (define (get-handler args)
       (let ((matching 
@@ -13,8 +14,9 @@
                 (map cdr (sort matching rule<))
                 (dispatch-store-default-handler delegate))))))
 
-    (make-dispatcher (dispatcher-add-method-impl delegate)
-                     ())))
+    (make-dispatcher ()
+                     (dispatcher-add-method-impl delegate)
+                     get-handler)))
 
 (define (make-flat-method-storage)
   (let ((storage '()))
@@ -29,8 +31,7 @@
                                   storage)))))
                 applicability))
 
-    (values add-method!
-            applicable-methods)))
+    (make-dispatcher list? add-method! select-method)))
 
 (define (combine-methods/next methods)
   (let loop ((methods))
@@ -49,6 +50,5 @@
 
 (define (make-default-dispatcher)
   (make-dispatcher
-
    combine-methods/next))
    

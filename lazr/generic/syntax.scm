@@ -9,12 +9,21 @@
      (define name (make-generic 'name (length args) default dispatcher)))))
 
 (define-syntax define-method
-  (syntax-rules ()
+  (syntax-rules (=>)
+    ;; Implicit type-based applicability
     ((define-method (name (predicate arg) ...) body)
      (begin
        (unless (find-generic-procedure 'name)
          (define-generic/simple name arg ...))
        (generic-procedure-add-handler! name 
-                                       (list predicate ...)
-                                       (lambda (arg ...) body))))))
+                                       (list 'and predicate ...)
+                                       (lambda (arg ...) body))))
 
+    ;; Explicit applicability expression
+    ((define-method (name . args) applicability => body)
+     (begin
+       (unless (find-generic-procedure 'name)
+         (define-generic/simple name . args))
+       (generic-procedure-add-handler! name 
+                                       applicability 
+                                       (lambda (args) body))))))

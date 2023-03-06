@@ -21,16 +21,40 @@
 
 (define-library (lazr generic)
 
-  (export define-generic/simple
-          define-method/simple)
+  (export 
+   ;;; (define-generic (name . args) [default-procedure] [:dispatcher dispatcher])
+   ;;;
+   ;;; Define a generic procedure, with an optional
+   define-generic
+
+   ;;; (define-method (name . formals))
+   ;;;
+   ;;;
+   define-method
+
+   ;;; Returns true if the argument is a dispatcher.
+   dispatcher?
+
+   ;;; (make-dispatcher (procedure? recognizer) (procedure? add-method) (procedure? select-method))
+   make-dispatcher
+   dispatcher-add!
+   dispatcher-select-method
+
+   make-combining-dispatcher
+
+   simple-dispatcher)
+   
 
   (import (scheme base)
-          (scheme comparator)
+
           (scheme list)
+          (scheme comparator)
+          (scheme hash-table)
 
           (lazr metadata))
   
   (include "generic/metadata.scm")
+  (include "generic/registry.scm")
   
   ;; The dispatch-store interface.
   (include "generic/dispatch-store.scm")

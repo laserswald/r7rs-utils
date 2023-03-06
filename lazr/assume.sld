@@ -1,11 +1,27 @@
-(define-library (lazr assume)
-  (export assume)
+(define-library (lazr assert)
+  (export
+   assert
+   assertion-error?
+   assertion-error-expression
+   assertion-error-message)
+
   (import (scheme base))
+
   (begin
-    (define-syntax assume
+    (define-record-type <assertion-error>
+      (make-assertion-error expr message)
+      assertion-error?
+      (expr assertion-error-expression)
+      (message assertion-error-message))
+
+    (define (assertion-error expression message)
+      (raise-continuable
+       (make-assertion-error expression message)))
+
+    (define-syntax assert
       (syntax-rules ()
         ((assume expression message ...)
          (or expression
-             (error "invalid assumption" (quote expression) (list message ...))))
+             (assertion-error expression message)))  
         ((assume . _)
          (syntax-error "invalid assume syntax"))))))

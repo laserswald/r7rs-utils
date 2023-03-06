@@ -1,36 +1,48 @@
 ;;;;
 ;;;; Define a dispatch store interface.
 ;;;;
-;;;; Dispatch stores encapsulate the mechanics of storing and retrieving 
-;;;; methods or sets of methods from a generic procedure.
+;;;; Dispatch stores encapsulate the mechanics of storing and retrieving
+;;;; sets of methods from a generic procedure.
 ;;;;
 
 (define-record-type <dispatcher>
-  (make-dispatcher add-method
-                   applicable-methods
-                   sort-methods
-                   combine-methods)
+  (make-dispatcher recognizer 
+                   add-method 
+                   select-method)
   dispatcher?
-  (add-method         dispatcher-add-method-impl)
-  (applicable-methods dispatcher-applicable-methods-impl)
-  (sort-methods       dispatcher-sort-methods-impl)
-  (combine-methods    dispatcher-combine-methods-impl))
+  (recognizer     dispatcher-type-test-predicate)
+  (add-method     dispatcher-add-impl)
+  (select-method  dispatcher-select-impl))
 
-(define (dispatcher-add-method! dispatcher method)
-  ((dispatcher-add-method-impl dispatcher) method))
+(define (dispatcher-test-type dispatcher obj)
+  ((dispatcher-type-test-predicate dispatcher) obj))
 
-(define (dispatcher-applicable-methods dispatcher arguments)
-  ((dispatcher-applicable-methods-impl dispatcher) arguments))
+(define (dispatcher-check-type dispatcher obj)
+  (if (dispatcher-instance? dispatcher storage)
+      #t
+      (error "Dispatcher behavior does not match instance:" dispatcher storage)))
 
-(define (dispatcher-sort-methods dispatcher methods)
-  ((dispatcher-sort-methods-impl dispatcher) methods))
+(define (dispatcher-add! dispatcher storage method)
+  (dispatcher-check-type dispatcher storage)
+  ((dispatcher-add-impl dispatcher) storage method))
 
-(define (dispatcher-combine-methods dispatcher methods)
-  ((dispatcher-combine-methods dispatcher) method))
+;; Select all methods that match the arguments.
+(define (dispatcher-select dispatcher storage arguments)
+  (dispatcher-check-type dispatcher storage)
+  ((dispatcher-select-impl dispatcher) arguments))
 
-(define (dispatcher-apply dispatcher . arguments)
-  (let* ((applicable-methods (dispatcher-applicable-methods dispatcher arguments))
-         (sorted-methods     (dispatcher-sort-methods dispatcher applicable-methods))
-         (final-method       (dispatcher-combine-methods dispatcher sorted-methods)))
-    (apply final-method arguments)))
+;;
+;; Dispatcher combinators
+;;
 
+;; Create a dispatcher that combines the returned methods using `combine-methods` when returning.
+(define (make-combining-dispatcher base-dispatcher combine-methods)
+
+  (define (select-combined-method dispatcher impl . arguments)
+    (let* ((applicable-methods (dispatcher-select base impl arguments))
+           (final-method       (combine-methods sorted-methods)))
+      (list final-method)))
+
+  (make-dispatcher (dispatcher-type-test-predicate base-dispatcher)
+                   (dispatcher-add-impl base-dispatcher)
+                   select-combined-method))
