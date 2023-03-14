@@ -1,4 +1,5 @@
 (import (scheme base)
+        (scheme write)
         (lazr uuid)
         (srfi 78))
 
@@ -15,5 +16,12 @@
 (check (uuid-variant v1-uuid) => 'rfc4122)
 (check (uuid-variant v4-uuid) => 'rfc4122)
 (check (uuid-variant ms-uuid) => 'microsoft)
+
+(check (nil-uuid? nil-uuid) => #t)
+
+(let ((random-uuid (uuid-v4)))
+  (check (uuid-version random-uuid) => 4)
+  (check (uuid-variant random-uuid) => 'rfc4122)
+  (check (uuid=? random-uuid (parse-uuid (uuid->string random-uuid))) => #t))
 
 (check-report)
