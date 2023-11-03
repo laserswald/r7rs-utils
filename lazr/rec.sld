@@ -25,7 +25,8 @@
 
           (lazr paragraph)
           (lazr assume)
-          (lazr ports))
+          (lazr port)
+          (lazr delegate))
   
   (include "rec/base.scm")
   (include "rec/record-descriptor.scm")

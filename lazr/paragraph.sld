@@ -9,7 +9,7 @@
    (scheme base)
    (scheme case-lambda)
    (scheme list)
-   (lazr port))
+   (lazr ports))
 
   ;; Ensure we have string splitting SOMEHOW
   (cond-expand

@@ -6,6 +6,14 @@
       (define-generic name (current-hierarchy) (lambda (x) #f))
       (define-generic method (current-hierarchy)) ...))))
 
+(define-syntax define-fulfillment
+  (syntax-rules ()
+    ((define-fulfillment role specifier? 
+       ((method . specifiers) impl) ...)
+     (begin 
+      (define-method (role (specifier? obj)) #t)
+      (generic-add-method! method ())))))
+
 (define-role sequence?
   (empty? first rest))
 
@@ -18,14 +26,6 @@
  (define-generic first)
  (define-generic rest))
 
-
-(define-syntax define-fulfillment
-  (syntax-rules ()
-    ((define-fulfillment role specifier? 
-       ((method . specifiers) impl) ...)
-     (begin 
-      (define-method (role (specifier? obj)) #t)
-      (generic-add-method! method ())))))
 
 (define-fulfillment sequence? list?
   ((empty? list?) null?)

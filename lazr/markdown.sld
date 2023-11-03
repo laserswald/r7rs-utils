@@ -1,6 +1,10 @@
 (define-library (lazr markdown)
   (export
    markdown-section
+   markdown-section?
+   markdown-section-header
+   markdown-section-body
+
    read-markdown-headers
    markdown-complete-tasks-rx
    markdown-incomplete-task-rx)
@@ -14,8 +18,12 @@
    (scheme show))
 
   (begin
-   (define (markdown-section header body)
-     (cons header body))
+   
+   (define-record-type <markdown-section>
+     (markdown-section header body)
+     markdown-section?
+     (header markdown-section-header)
+     (body markdown-section-body))
 
    (define (atx-header? s)
      (regexp-matches? (rx bos 
