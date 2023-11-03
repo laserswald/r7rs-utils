@@ -4,8 +4,8 @@
 ;;;
 (define-record-type <record-descriptor>
     (%make-record-descriptor name mandatory-fields allowed-fields prohibited-fields unique-fields
-                            key-field documentation field-types autoincrement-fields
-                            sort size constraints confidential)
+                             key-field documentation field-types autoincrement-fields
+                             sort size constraints confidential)
     record-descriptor?
   (name                 record-descriptor-name                 record-descriptor-set-name!)
   (mandatory-fields     record-descriptor-mandatory-fields     record-descriptor-set-mandatory-fields!)
@@ -36,33 +36,32 @@
    #f ; size
    #f ; constraints
    #f)) ; confidential
-   
 
 (define-values (record-descriptor-add-mandatory!
                 record-descriptor-remove-mandatory!
                 record-descriptor-mandatory-field?)
- (make-field-set-accessors+mutators 
+ (make-set-delegates
   record-descriptor-mandatory-fields
   record-descriptor-set-mandatory-fields!))
 
 (define-values (record-descriptor-add-allowed!
                 record-descriptor-remove-allowed!
                 record-descriptor-allowed-field?)
- (make-field-set-accessors+mutators 
+ (make-set-delegates
   record-descriptor-allowed-fields
   record-descriptor-set-allowed-fields!))
 
 (define-values (record-descriptor-add-prohibited!
                 record-descriptor-remove-prohibited!
                 record-descriptor-prohibited-field?)
- (make-field-set-accessors+mutators 
+ (make-set-delegates
   record-descriptor-prohibited-fields
   record-descriptor-set-prohibited-fields!))
 
 (define-values (record-descriptor-add-unique!
                 record-descriptor-remove-unique!
                 record-descriptor-unique-field?)
- (make-field-set-accessors+mutators 
+ (make-set-delegates
   record-descriptor-unique-fields
   record-descriptor-set-unique-fields!))
 

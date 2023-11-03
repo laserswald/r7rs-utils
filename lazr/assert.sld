@@ -14,7 +14,7 @@
       (expr assertion-error-expression)
       (message assertion-error-message))
 
-    (define (assertion-error expression message)
+    (define (assertion-error expression . message)
       (raise-continuable
        (make-assertion-error expression message)))
 
@@ -22,6 +22,6 @@
       (syntax-rules ()
         ((assume expression message ...)
          (or expression
-             (assertion-error expression message)))  
+             (assertion-error expression message ...)))
         ((assume . _)
          (syntax-error "invalid assume syntax"))))))

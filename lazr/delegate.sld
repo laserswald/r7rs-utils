@@ -22,8 +22,8 @@
        (delegate-set-value! (wrapper-delegate wrapper) value)))
 
    (define (make-forwarded-field wrapper-delegate delegate-value delegate-set-value!)
-     (values (make-accessor-delegate wrapper-delegate delegate-value)
-             (make-mutator-delegate wrapper-delegate delegate-set-value!)))
+     (values (make-forwarding-accessor wrapper-delegate delegate-value)
+             (make-forwarding-mutator wrapper-delegate delegate-set-value!)))
    
    (define (make-updater wrapper-delegate delegate-value delegate-set-value!)
      (lambda (wrapper fn)
@@ -35,13 +35,13 @@
    ;;;
    (define (make-set-delegates base-accessor base-mutator)
      (define (adjoin base val)
-       (base-mutator base (set-adjoin (base-accessor base) value)))
+       (base-mutator base (set-adjoin (base-accessor base) val)))
 
      (define (remove base val)
-       (base-mutator base (set-delete (base-accessor base) value)))
+       (base-mutator base (set-delete (base-accessor base) val)))
 
-     (define (contains? base value)
-       (set-contains? (base-accessor base) value))
+     (define (contains? base val)
+       (set-contains? (base-accessor base) val))
 
-     (values adjoin! remove! contains?))))
+     (values adjoin remove contains?))))
 

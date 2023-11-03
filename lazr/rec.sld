@@ -20,11 +20,12 @@
           
           (scheme list)
           (scheme text)
+          (scheme set)
           (scheme hash-table)
           (scheme comparator)
 
           (lazr paragraph)
-          (lazr assume)
+          (lazr assert)
           (lazr port)
           (lazr delegate))
   

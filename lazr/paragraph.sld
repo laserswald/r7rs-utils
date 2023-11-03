@@ -9,7 +9,9 @@
    (scheme base)
    (scheme case-lambda)
    (scheme list)
-   (lazr ports))
+   (scheme char)
+
+   (lazr port))
 
   ;; Ensure we have string splitting SOMEHOW
   (cond-expand
@@ -23,21 +25,6 @@
       (map textual->string (textual-split s d)))))
 
   (begin
-   (define read-word
-     (case-lambda
-      (() (read-word (current-input-port)))
-      ((port)
-       (let loop ((chars '())
-                  (c (read-char port)))
-         (cond ((eof-object? c)
-                (if (null? chars) c chars))
-               ((char-whitespace? c)
-                (if (null? chars)
-                  (loop '() (read-char port))
-                  (list->string (reverse chars))))
-               (else
-                (loop (cons c chars)
-                      (read-char port))))))))
 
    (define (lines->paragraphs lines)
      (let loop ((lines lines)
@@ -61,5 +48,7 @@
            paragraph))
 
    (define (port->paragraphs port)
-     (lines->paragraphs (port->lines port)))))
+     (lines->paragraphs (port->lines port)))
+   
+   ))
 
