@@ -11,5 +11,4 @@ $(R7RS_LIB_DIR):
 
 .PHONY: test
 test:
-	gosh -r7 -A. lazr/uuid-test.scm
-	gosh -r7 -A. lazr/generic/test.scm
+	gosh -r7 -A. run-tests.scm
