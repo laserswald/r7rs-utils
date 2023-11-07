@@ -20,7 +20,7 @@
 
     (define-syntax assert
       (syntax-rules ()
-        ((assume expression message ...)
+        ((assert expression message ...)
          (or expression
              (assertion-error expression message ...)))
         ((assume . _)

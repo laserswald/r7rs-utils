@@ -1,6 +1,10 @@
 R7RS_LIB_DIR ?= $(HOME)/.local/lib/scm
 SCHEMEFILES = $(shell find . -iname "*.scm" -o -iname "*.sld")
 
+.PHONY: test
+test:
+	gosh -r7 -A. run-tests.scm
+
 .PHONY: install
 install: $(R7RS_LIB_DIR)
 	find . \( -iname "*.scm" -o -iname "*.sld" \) -print0 \
@@ -8,7 +12,3 @@ install: $(R7RS_LIB_DIR)
 
 $(R7RS_LIB_DIR):
 	mkdir -p $@
-
-.PHONY: test
-test:
-	gosh -r7 -A. run-tests.scm

@@ -2,8 +2,6 @@
 (import (scheme load))
 (import (srfi 78))
 
-(check-reset!)
-(load "lazr/uuid-test.scm")
-(load "lazr/ip-address-test.scm")
-(load "lazr/define-checked-test.scm")
-(check-report)
+(include "lazr/uuid-test.scm")
+(include "lazr/ip-address-test.scm")
+(include "lazr/define-checked-test.scm")

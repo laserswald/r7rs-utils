@@ -5,6 +5,8 @@
         (lazr check)
         (only (lazr test) check-exception))
 
+(check-reset!)
+
 (define-record-type/checks <street-address>
   (make-street-address number street)
   street-address?
@@ -21,3 +23,5 @@
 
 (check-exception
  (make-street-address "Not a number!" 12345))
+
+(check-report)

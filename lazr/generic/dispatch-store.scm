@@ -6,7 +6,8 @@
 ;;;;
 
 (define-record-type <dispatcher>
-  (make-dispatcher recognizer 
+  (make-dispatcher recognizer     ; Recognize the methods that this dispatcher is
+                                  ; built for.
                    add-method 
                    select-method)
   dispatcher?
@@ -29,7 +30,7 @@
 ;; Select all methods that match the arguments.
 (define (dispatcher-select dispatcher storage arguments)
   (dispatcher-check-type dispatcher storage)
-  ((dispatcher-select-impl dispatcher) arguments))
+  ((dispatcher-select-impl dispatcher) storage arguments))
 
 ;;
 ;; Dispatcher combinators
@@ -46,3 +47,8 @@
   (make-dispatcher (dispatcher-type-test-predicate base-dispatcher)
                    (dispatcher-add-impl base-dispatcher)
                    select-combined-method))
+
+(define (first-method-combiner methods)
+  (if (null? methods)
+      (error "first-method-combiner: no methods!")
+      (car methods)))

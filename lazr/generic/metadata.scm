@@ -1,4 +1,4 @@
-
+;; Record for recording metadata for a generic procedure
 (define-record-type <generic-metadata>
   (make-generic-metadata name arity dispatcher default-handler)
   generic-metadata?
