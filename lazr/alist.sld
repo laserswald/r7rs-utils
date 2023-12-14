@@ -3,6 +3,7 @@
   (export alist
           acons
 
+          alist-ref
           alist-keys
           alist-has-key
           alist-filter
