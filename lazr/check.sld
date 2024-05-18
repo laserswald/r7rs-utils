@@ -1,12 +1,10 @@
 
 (define-library (lazr check)
-
   (export define-record-type/checks)
 
   (import (scheme base))
 
   (begin
-
    ;; Define a record type that ensures that it's fields are of the correct type.
    (define-syntax define-record-type/checks
      (syntax-rules ()
@@ -176,7 +174,7 @@
        (define (proc-name arg ...)
          check ...
          (begin body ...)))))
-   |#
+   |#))
    
-   ))
+   
    

@@ -5,6 +5,10 @@ SCHEMEFILES = $(shell find . -iname "*.scm" -o -iname "*.sld")
 test:
 	gosh -r7 -A. run-tests.scm
 
+.PHONY: repl
+repl:
+	gosh -r7 -A.
+
 .PHONY: install
 install: $(R7RS_LIB_DIR)
 	find . \( -iname "*.scm" -o -iname "*.sld" \) -print0 \

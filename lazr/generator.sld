@@ -1,4 +1,5 @@
 ;;;;> Generator utilities.
+
 (define-library (lazr generator)
   (export
    gregexp-remove
@@ -36,11 +37,13 @@
        ((port)
         (lambda () (read-line port)))))
 
+   ;;;> generator-display/lines (generator? gen) (output-port? port)
+   ;;;>
+   ;;;> Display each value in the generator to the given port, each on a separate line
    (define (generator-display/lines gen port)
      (generator-for-each
       (lambda (item)
         (display item port)
         (newline port))
-      gen))
-   
-   ))
+      gen))))
+
