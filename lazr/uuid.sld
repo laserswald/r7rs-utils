@@ -4,19 +4,12 @@
 
 (define-library (lazr uuid)
 
-  (export 
-   bytevector->uuid
-   uuid=?
-   uuid-v4
-   uuid-value
-   uuid-version
-   uuid-variant
-   parse-uuid
-   nil-uuid
-   nil-uuid?
-   hex->bytevector
-   uuid-comparator
-   uuid->string)
+  (export bytevector->uuid uuid=? uuid-v4 uuid-value uuid-version uuid-variant
+          parse-uuid
+          nil-uuid nil-uuid?
+          hex->bytevector
+          uuid-comparator
+          uuid->string)
 
   (import (scheme base)
           (scheme write)
@@ -26,10 +19,32 @@
           (srfi 27))
 
   (begin 
+    ;;;> A representation of a Univerally Unique Identifier.
+    ;;;>
+    ;;;> UUIDs are often used to identify program or real-life entities in a way that is generally not
+    ;;;> going to clash with any other UUID, even those generated outside of the control of the current program.
+    ;;;>
+    ;;;> The chances of clashes are non-zero, but extremely low: in order to have a 50% chance of
+    ;;;> generating clashing identifiers, one would need to generate 1,000,000,000 identifiers per second for 86 years.
     (define-record-type <uuid>
+      ;;> Unsafely make a UUID. Used in the constructors below.
       (%make-uuid data)
+
+      ;;> Is this datum a UUID?
       uuid?
+
+      ;;> The bytevector representation of a UUID.
       (data uuid-value))
+
+    ;;;> Attempt to convert the given value into a UUID.
+    ;;;>
+    ;;;> Throws an error if it cannot be done.
+    (define (uuid value)
+      (cond ((uuid? value)       value)
+            ((bytevector? value) (bytevector->uuid value))
+            ((string? value)     (parse-uuid value))
+            (else
+             (error "uuid: don't know how to convert value into uuid" value))))
 
     (define bytevector-comparator
       (make-vector-comparator
@@ -38,24 +53,41 @@
         bytevector-length
         bytevector-u8-ref))
 
+    ;;;> Comparator for UUIDs.
+    ;;;>
+    ;;;> Useful for 
     (define uuid-comparator
       (make-comparator
+       ;; This comparator only accepts UUIDs.
        uuid?
+
+       ;; Two UUIDs are equal when their bytes are equal.
        (lambda (a b)
          (=? bytevector-comparator (uuid-value a) (uuid-value b)))
+
+       ;; A UUID is considered "less" than another UUID if it's underlying bytevector is 
+       ;; less than the other UUID. This is only really useful if the UUIDs are keys in
+       ;; some sort of search tree.
        (lambda (a b)
          (<? bytevector-comparator (uuid-value a) (uuid-value b)))
+
+       ;; A UUID's hash value is the same as it's underlying bytevector's hash value.
+       ;; This doesn't cause clashes; any bytevectors should not compare to UUIDs
+       ;; when using this comparator.
        (lambda (x)
          (comparator-hash bytevector-comparator (uuid-value x)))))
 
+    ;;;> Are the uuids given equal?
     (define (uuid=? . uuids)
       (apply =? uuid-comparator uuids))
 
+    ;;;> Throw an error unless the given item is a UUID.
     (define-syntax expect-uuid
       (syntax-rules ()
         ((expect-uuid obj)
          (unless (uuid? obj) (error "expected uuid, got " obj)))))
     
+    ;;;> Convert a bytevector of the correct length into a UUID.
     (define (bytevector->uuid bv)
       (unless (and (bytevector? bv)
                    (= (bytevector-length bv) 16))
@@ -69,6 +101,9 @@
              bv)
           (bytevector-u8-set! bv i (random-integer 256)))))
 
+    ;;;> Generate a random UUID v4.
+    ;;;>
+    ;;;> UUIDv4 is entirely random EXCEPT that 
     (define (uuid-v4)
       (let ((random-bv (random-bytevector 16)))
         (bytevector-u8-set! random-bv 6 (bit-field-replace
@@ -104,6 +139,10 @@
            (equal? (make-bytevector 16 0)
                    (uuid-value obj))))
 
+    ;;;> hex->bytevector (string? hx) -> bytevector?
+    ;;;>
+    ;;;> Converts a hexadecimal-encoded string into a bytevector.
+    ;;;> The bytevector's length is the same as the length of the string.
     (define (hex->bytevector hx)
       (let ((bv (make-bytevector (ceiling (/ (string-length hx) 2)))))
         (do ((sidx 0 (+ sidx 2))
@@ -160,7 +199,5 @@
        "-"
        (bytevector->hex (bytevector-copy (uuid-value uuid) 8 10))
        "-"
-       (bytevector->hex (bytevector-copy (uuid-value uuid) 10))))
-
-    ))
+       (bytevector->hex (bytevector-copy (uuid-value uuid) 10))))))
 
