@@ -11,13 +11,19 @@
 ;;;
 ;;; Define a new simple dispatch store.
 ;;;
-
 (define-record-type <simple-storage>
   (simple-storage rules default)
   simple-storage?
+
+  ;; The list of "rules" to dispatch upon.
   (rules simple-storage-rules simple-storage-set-rules!)
+
+  ;; The default method.
   (default simple-storage-default))
 
+;;;
+;;; Create a simple storage instance.
+;;;
 (define (make-simple-storage default)
   (simple-storage '() default))
 

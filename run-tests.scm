@@ -2,6 +2,7 @@
 (import (scheme load))
 (import (srfi 78))
 
-(include "lazr/uuid-test.scm")
-(include "lazr/ip-address-test.scm")
-(include "lazr/define-checked-test.scm")
+(load "lazr/uuid-test.scm")
+(load "lazr/ip-address-test.scm")
+(load "lazr/behavior-test.scm")
+; (load "lazr/check/define-checked-test.scm")

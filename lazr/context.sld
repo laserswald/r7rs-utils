@@ -7,20 +7,13 @@
           context-bind
           with-context) 
 
-  (import (scheme base))
+  (import (scheme base)
+          (lazr behavior))
 
   (begin
-    (define-record-type <context>
-      (%context pure bind)
+    (define-behavior-type <context>
+      (context pure bind)
       context?
-      (pure context-pure)
-      (bind context-bind))
-
-    (define (context-do ctx initial . transformations)
-      (fold
-       (lambda (val xform)
-         ((context-bind ctx) val xform))
-       ((context-pure ctx) initial)
-       transformations))))
-      
+      (pure (context-pure ctx val) context-pure-proc)
+      (bind (context-bind ctx cv proc) context-bind-proc))))
 

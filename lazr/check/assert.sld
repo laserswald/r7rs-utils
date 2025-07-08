@@ -1,4 +1,4 @@
-(define-library (lazr assert)
+(define-library (lazr check assert)
   (export
    assert
    assertion-error?

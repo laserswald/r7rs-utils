@@ -55,7 +55,7 @@
 
     ;;;> Comparator for UUIDs.
     ;;;>
-    ;;;> Useful for 
+    ;;;> Useful for properly ordering UUIDs in efficient data structures.
     (define uuid-comparator
       (make-comparator
        ;; This comparator only accepts UUIDs.

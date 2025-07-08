@@ -18,6 +18,7 @@
                        dict)
         (loop rest)))))
 
+
 (define-record-type <collective>
   (make-collective type? size empty?)
   collective?
