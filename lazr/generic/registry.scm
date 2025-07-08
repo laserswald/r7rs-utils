@@ -1,4 +1,3 @@
-
 ;;;
 ;;; A global table of generic procedures.
 ;;;

@@ -4,7 +4,8 @@
    port-fold 
    port-map 
    port->lines 
-   read-word)
+   read-word
+   port->bytevector)
 
   (import 
    (scheme base)
@@ -27,6 +28,22 @@
    
    (define (port->lines port) 
      (port-map port read-line))
+
+   ;; Slurp up all the characters from the input port into a string
+   (define (port->string p)
+     (port-fold p
+                ""
+                (lambda (ch str)
+                  (string-append str (string ch)))
+                read-char))
+
+   ;; Slurp up all the bytes from the input port into a bytevector
+   (define (port->bytevector p)
+     (port-fold p
+                (bytevector)
+                (lambda (item accum)
+                  (bytevector-append accum (bytevector item)))
+                read-u8))
    
    (define read-word
     (case-lambda
@@ -42,6 +59,6 @@
                  (list->string (reverse chars))))
               (else
                (loop (cons c chars)
-                     (read-char port))))))))
+                     (read-char port))))))))))
 
-   ))
+   

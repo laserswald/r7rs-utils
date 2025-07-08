@@ -1,17 +1,27 @@
 
 (define-library (lazr lists)
-  (export superlative diminutive)
+  (export superlative diminutive
+          flatten)
   (import (scheme base)
-          (scheme list))
+          (srfi 1)
+          (lazr combinator))
   
   (begin
 
-   (define (superlative >? xs)
-    (fold (lambda (a b) 
-            (if (>? a b) a b)) 
-          xs))
+    (define (flatten list-of-lists)
+      (cond ((null? list-of-lists) '())
+            ((pair? (car list-of-lists))
+             (append (flatten (car list-of-lists))
+                     (flatten (cdr list-of-lists))))
+            (else (cons (car list-of-lists)
+                        (flatten (cdr list-of-lists))))))
 
-   (define (diminutive >? xs)
-    (superlative (complement >?) xs))))
+    (define (superlative >? xs)
+     (fold (lambda (a b) 
+             (if (>? a b) a b)) 
+           xs))
+
+    (define (diminutive >? xs)
+      (superlative (complement >?) xs))))
 
   

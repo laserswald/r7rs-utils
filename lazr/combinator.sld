@@ -1,7 +1,6 @@
 (define-library (lazr combinator)
 
   (export constantly 
-          identity
           compliment
           curry
           compose
@@ -9,6 +8,7 @@
 
   (import (scheme base) 
           (scheme read)
+
           (srfi 1))
 
   (begin
@@ -16,8 +16,6 @@
    (define (constantly x)
      (lambda args x))
    
-   (define (identity x) x)
-
    (define (compliment fn)
      (lambda args (not (apply fn args))))
 
@@ -26,7 +24,7 @@
    
    (define (compose2 f g)
      (lambda args 
-       (call-with-values (lambda () (apply f args))
+       (call-with-values (lambda () (apply g args))
                          f)))
    
    (define (compose . functions)
@@ -34,4 +32,3 @@
    
    (define (rcompose . functions)
      (apply compose (reverse functions)))))
-

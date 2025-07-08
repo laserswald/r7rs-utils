@@ -13,7 +13,7 @@
           alist-map)
 
   (import (scheme base) 
-          (scheme list))
+          (srfi 1))
 
   (begin
 
