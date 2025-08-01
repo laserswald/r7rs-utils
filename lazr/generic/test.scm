@@ -17,4 +17,3 @@
 
 (display (tail '(a b c)))
 (newline)
-

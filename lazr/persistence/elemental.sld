@@ -2,7 +2,7 @@
 (define database '())
 
 (define (fact predicate subject object valid?)
-  (vector predicate subject object valid?))
+  (vector 'fact predicate subject object valid?))
 
 (define (fact-predicate fact) (vector-ref fact 0))
 (define (fact-subject fact) (vector-ref fact 1))

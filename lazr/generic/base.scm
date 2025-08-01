@@ -9,7 +9,7 @@
     (error "Generic procedure error: no such method for arguments in" name)))
 
 
-;;; make-generic (symbol? name) (positive? arity) (procedure? default-handler) (dispatcher? dispatcher)
+;;; make-generic (symbol? name) (positive? arity) (procedure? default-handler) (dispatcher? dispatcher) -> generic?
 ;;;
 ;;; Make a generic procedure with a name, arity, default handler and dispatch implementation.
 ;;;
@@ -26,7 +26,7 @@
     the-generic-procedure))
 
 
-;;; 
+;;; generic-procedure-add-handler! 
 ;;; 
 ;;;
 (define (generic-procedure-add-handler! generic-procedure applicability handler)
