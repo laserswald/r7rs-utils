@@ -1,5 +1,5 @@
 
-(define-library (lazr alist)
+(define-library (lazr collection alist)
   (export alist
           acons
 
