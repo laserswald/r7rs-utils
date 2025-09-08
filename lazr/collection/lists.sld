@@ -1,5 +1,5 @@
 
-(define-library (lazr lists)
+(define-library (lazr collection lists)
   (export superlative diminutive
           flatten)
   (import (scheme base)
