@@ -3,6 +3,7 @@
 (import (srfi 78))
 
 (check-reset!)
+(load "lazr/combinator-test.scm")
 (load "lazr/uuid-test.scm")
 (load "lazr/ip-address-test.scm")
 (load "lazr/protocol-test.scm")
@@ -10,4 +11,6 @@
 ; (load "lazr/check/define-checked-test.scm")
 ; (load "lazr/generic/test.scm")
 (load "lazr/persistence-test.scm")
+(load "lazr/type-test.scm")
+; (load "lazr/util-test.scm")
 (check-report)
