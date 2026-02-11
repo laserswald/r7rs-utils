@@ -2,7 +2,7 @@
   (export
    debugging-enabled?
    debug-show
-   with-debugging)
+   with-debugging-enabled)
 
   (import (scheme base)
           (scheme write)
@@ -11,10 +11,11 @@
 
     ;; Enable or disable debug printing
     (define debugging-enabled?
-      (make-parameter #t
+      (make-parameter #f
         (lambda (value)
-          (and (boolean? value)
-               value))))
+          (if (boolean? value)
+              value
+              (error "debugging-enabled? must be a boolean but got " value)))))
 
     ;; Display the formatters only when this code has debugging turned on.
     (define (debug-show . formatters)
