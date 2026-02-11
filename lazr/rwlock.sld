@@ -10,7 +10,9 @@
           readers-writer-write-lock!
           readers-writer-write-unlock!
           call-with-write-lock
-          with-write-lock)
+          with-write-lock
+          
+          readers-writer-lock-writers-waiting)
   
   (import (scheme base)
           (srfi 18))
@@ -35,7 +37,7 @@
                      %rwl-set-readers-active!)
 
      ;; The number of writers waiting for readers to finish.
-     (writers-waiting %rwl-writers-waiting
+     (writers-waiting readers-writer-lock-writers-waiting
                       %rwl-set-writers-waiting!)
 
      ;; Is there a writer actively writing?
@@ -60,7 +62,7 @@
      ;; If we have any writers waiting on the lock or currently working, we defer to them by waiting.
      ;; Since there are presumably many more readers, this will let writers get a word in edgewise,
      ;; as it were.
-     (if (or (< 0 (%rwl-writers-waiting rwl))
+     (if (or (< 0 (readers-writer-lock-writers-waiting rwl))
              (%rwl-writer-active? rwl))
          (begin ;; Writers present
           ;; Release the mutex and wait on the condition variable
@@ -101,18 +103,20 @@
    (define (readers-writer-write-lock! rwl)
      (unless (readers-writer-lock? rwl)
              (error "Not a readers-writer-lock: " rwl))
-     (mutex-lock! (%rwl-mutex rwl))
-     ;; If we have readers or a writer active, we need to wait.
-     (if (or (< 0 (%rwl-readers-active rwl))
-             (%rwl-writer-active? rwl))
-         (begin
-          (%rwl-set-writers-waiting! rwl (+ 1 (%rwl-writers-waiting rwl)))
-          (mutex-unlock! (%rwl-mutex rwl) (%rwl-condvar rwl))
-          (readers-writer-write-lock! rwl))
-         (begin
-          (%rwl-set-writers-waiting! rwl (- (%rwl-writers-waiting rwl) 1))
-          (%rwl-set-writer-active! rwl #t)
-          (mutex-unlock! (%rwl-mutex rwl)))))
+     (let loop ((waited #f))
+       (mutex-lock! (%rwl-mutex rwl))
+       (unless waited
+         (%rwl-set-writers-waiting! rwl (+ 1 (readers-writer-lock-writers-waiting rwl))))
+       ;; If we have readers or a writer active, we need to wait.
+       (if (or (< 0 (%rwl-readers-active rwl))
+               (%rwl-writer-active? rwl))
+           (begin
+            (mutex-unlock! (%rwl-mutex rwl) (%rwl-condvar rwl))
+            (loop #t))
+           (begin
+            (%rwl-set-writers-waiting! rwl (- (readers-writer-lock-writers-waiting rwl) 1))
+            (%rwl-set-writer-active! rwl #t)
+            (mutex-unlock! (%rwl-mutex rwl))))))
    
    (define (readers-writer-write-unlock! rwl)
      (unless (readers-writer-lock? rwl)

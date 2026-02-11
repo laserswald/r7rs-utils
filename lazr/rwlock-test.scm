@@ -5,6 +5,7 @@
 (import (srfi 18)) ; Multithreading
 (import (srfi 27)) ; Randomness
 (import (srfi 78)) ; Lightweight testing
+(import (lazr debug))
 (import (lazr rwlock))
 
 (define-record-type <stats>
@@ -49,11 +50,15 @@
     (repeat 20
       (lambda ()
         (random-sleep)
+        (debug-show "Writer awoke: " id nl)
         (with-write-lock rwl
+          (debug-show "Writer got lock: " id nl)
           (vector-for-each-index
            (lambda (i)
              (vector-set! ascending-vec i (+ 1 (vector-ref ascending-vec i))))
-           ascending-vec))))))
+           ascending-vec))
+          (debug-show "Writer finished: " id nl)
+          ))))
 
 ;; Reader thread implementation
 (define (reader id)
@@ -99,4 +104,6 @@
 
 (thread-join-all! readers)
 (thread-join-all! writers)
+
+(check (readers-writer-lock-writers-waiting rwl) => 0)
 
